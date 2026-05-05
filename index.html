@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Святого Валентина ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <!-- Фоновая музыка -->
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <!-- SVG для линий -->
+        <svg class="lines-svg">
+            <line class="connection-line" data-line="1" />
+            <line class="connection-line" data-line="2" />
+            <line class="connection-line" data-line="3" />
+            <line class="connection-line" data-line="4" />
+            <line class="connection-line" data-line="5" />
+            <line class="connection-line" data-line="6" />
+        </svg>
+        
+        <!-- Маленькие сердечки по кругу -->
+        <div class="small-heart" data-heart="1" style="--angle: 0deg;">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        
+        <div class="small-heart" data-heart="2" style="--angle: 60deg;">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        
+        <div class="small-heart" data-heart="3" style="--angle: 120deg;">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        
+        <div class="small-heart" data-heart="4" style="--angle: 180deg;">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        
+        <div class="small-heart" data-heart="5" style="--angle: 240deg;">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        
+        <div class="small-heart" data-heart="6" style="--angle: 300deg;">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        
+        <!-- Большое сердце в центре -->
+        <div class="big-heart" id="bigHeart">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+            <div class="lock-icon">🔒</div>
+        </div>
+        
+        <!-- Ключик -->
+        <div class="key-container" id="keyContainer">
+            <div class="key-message">Ты получила ключ от моего сердца! 💕</div>
+            <div class="key" id="key">🔑</div>
+        </div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="Картинка">
+            </div>
+            <div class="modal-text" id="modalText"></div>
+        </div>
+    </div>
+
+    <!-- Специальное модальное окно для большого сердца -->
+    <div class="modal" id="specialModal">
+        <div class="special-modal-content">
+            <span class="close" id="specialClose">&times;</span>
+            <div id="textContainer" class="text-container"></div>
+            <div class="final-image-container">
+                <img id="finalImage" src="images/heart-big.jpg" alt="Особенная фотография">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

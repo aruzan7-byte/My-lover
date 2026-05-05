@@ -1,0 +1,795 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Звёздное небо */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stars::before,
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 
+        10vw 10vh #fff, 20vw 20vh #fff, 30vw 15vh #fff, 40vw 25vh #fff, 50vw 10vh #fff,
+        60vw 30vh #fff, 70vw 15vh #fff, 80vw 20vh #fff, 90vw 25vh #fff, 95vw 10vh #fff,
+        5vw 35vh #fff, 15vw 40vh #fff, 25vw 45vh #fff, 35vw 50vh #fff, 45vw 40vh #fff,
+        55vw 55vh #fff, 65vw 45vh #fff, 75vw 50vh #fff, 85vw 40vh #fff, 92vw 55vh #fff,
+        8vw 60vh #fff, 18vw 70vh #fff, 28vw 65vh #fff, 38vw 75vh #fff, 48vw 70vh #fff,
+        58vw 80vh #fff, 68vw 75vh #fff, 78vw 85vh #fff, 88vw 70vh #fff, 96vw 80vh #fff,
+        12vw 5vh #fff, 22vw 8vh #fff, 32vw 12vh #fff, 42vw 6vh #fff, 52vw 15vh #fff,
+        62vw 8vh #fff, 72vw 12vh #fff, 82vw 5vh #fff, 91vw 15vh #fff, 97vw 8vh #fff,
+        3vw 90vh #fff, 13vw 88vh #fff, 23vw 92vh #fff, 33vw 95vh #fff, 43vw 88vh #fff,
+        53vw 92vh #fff, 63vw 90vh #fff, 73vw 95vh #fff, 83vw 88vh #fff, 93vw 92vh #fff,
+        7vw 22vh #fff, 17vw 28vh #fff, 27vw 32vh #fff, 37vw 26vh #fff, 47vw 35vh #fff,
+        57vw 28vh #fff, 67vw 32vh #fff, 77vw 22vh #fff, 87vw 35vh #fff, 94vw 28vh #fff,
+        11vw 48vh #fff, 21vw 52vh #fff, 31vw 58vh #fff, 41vw 53vh #fff, 51vw 62vh #fff,
+        61vw 52vh #fff, 71vw 58vh #fff, 81vw 48vh #fff, 89vw 62vh #fff, 98vw 52vh #fff;
+    animation: twinkle 3s infinite;
+}
+
+.stars::after {
+    animation-delay: 1.5s;
+    box-shadow: 
+        15vw 12vh #fff, 25vw 18vh #fff, 35vw 22vh #fff, 45vw 16vh #fff, 55vw 25vh #fff,
+        65vw 18vh #fff, 75vw 22vh #fff, 85vw 12vh #fff, 93vw 25vh #fff, 99vw 18vh #fff,
+        4vw 38vh #fff, 14vw 42vh #fff, 24vw 48vh #fff, 34vw 43vh #fff, 44vw 52vh #fff,
+        54vw 42vh #fff, 64vw 48vh #fff, 74vw 38vh #fff, 84vw 52vh #fff, 90vw 42vh #fff,
+        9vw 65vh #fff, 19vw 72vh #fff, 29vw 68vh #fff, 39vw 78vh #fff, 49vw 72vh #fff,
+        59vw 82vh #fff, 69vw 78vh #fff, 79vw 88vh #fff, 86vw 72vh #fff, 95vw 82vh #fff,
+        6vw 15vh #fff, 16vw 8vh #fff, 26vw 18vh #fff, 36vw 12vh #fff, 46vw 22vh #fff,
+        56vw 15vh #fff, 66vw 18vh #fff, 76vw 8vh #fff, 84vw 22vh #fff, 92vw 15vh #fff,
+        2vw 85vh #fff, 12vw 92vh #fff, 22vw 88vh #fff, 32vw 98vh #fff, 42vw 92vh #fff,
+        52vw 88vh #fff, 62vw 85vh #fff, 72vw 98vh #fff, 82vw 92vh #fff, 91vw 88vh #fff,
+        8vw 28vh #fff, 18vw 32vh #fff, 28vw 38vh #fff, 38vw 33vh #fff, 48vw 42vh #fff,
+        58vw 32vh #fff, 68vw 38vh #fff, 78vw 28vh #fff, 86vw 42vh #fff, 96vw 32vh #fff,
+        13vw 55vh #fff, 23vw 58vh #fff, 33vw 62vh #fff, 43vw 58vh #fff, 53vw 68vh #fff,
+        63vw 58vh #fff, 73vw 62vh #fff, 83vw 55vh #fff, 88vw 68vh #fff, 97vw 58vh #fff;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.container {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    z-index: 10;
+}
+
+/* SVG для линий */
+.lines-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.connection-line {
+    stroke: rgba(255, 0, 0, 0);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke 0.8s ease;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0));
+}
+
+.connection-line.active {
+    stroke: rgba(255, 0, 0, 0.9);
+    filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.8));
+    animation: lineGlow 2s ease-in-out infinite;
+}
+
+@keyframes lineGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1));
+    }
+}
+
+/* Маленькие сердечки */
+.small-heart {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(calc(var(--angle))) translateY(-280px) rotate(calc(-1 * var(--angle)));
+    z-index: 10;
+}
+
+.small-heart svg {
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    transition: all 0.3s ease;
+}
+
+.small-heart:hover svg {
+    fill: #ff0000;
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.8));
+    transform: scale(1.2);
+}
+
+.small-heart.clicked svg {
+    fill: #ff0000;
+    filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.8));
+}
+
+/* Большое сердце */
+.big-heart {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: not-allowed;
+    transition: all 0.5s ease;
+    z-index: 20;
+}
+
+.big-heart svg {
+    width: 100%;
+    height: 100%;
+    fill: #2a2a2a;
+    filter: drop-shadow(0 0 15px rgba(80, 80, 80, 0.4));
+    transition: all 0.5s ease;
+}
+
+.big-heart.unlocked {
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+.big-heart.unlocked svg {
+    fill: #ff0000;
+    filter: drop-shadow(0 0 40px rgba(255, 0, 0, 1)) drop-shadow(0 0 60px rgba(255, 0, 0, 0.6));
+}
+
+.big-heart.unlocked:hover svg {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 50px rgba(255, 0, 0, 1)) drop-shadow(0 0 80px rgba(255, 0, 0, 0.8));
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+.lock-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    transition: all 0.5s ease;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.8));
+}
+
+.big-heart.unlocked .lock-icon {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(360deg);
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+    margin: 5% auto;
+    padding: 40px;
+    border: 2px solid #ff0000;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    color: #fff;
+    float: right;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    line-height: 20px;
+}
+
+.close:hover {
+    color: #ff0000;
+}
+
+.modal-image {
+    width: 100%;
+    max-height: 400px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-image img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.modal-text {
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 20px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .container {
+        width: 90vw;
+        height: 90vw;
+        max-width: 450px;
+        max-height: 450px;
+    }
+    
+    .lines-svg {
+        width: 100%;
+        height: 100%;
+    }
+    
+    .small-heart {
+        width: 50px;
+        height: 50px;
+        transform: translate(-50%, -50%) rotate(calc(var(--angle))) translateY(-42vw) rotate(calc(-1 * var(--angle)));
+    }
+    
+    .big-heart {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .lock-icon {
+        font-size: 45px;
+    }
+    
+    .modal-content {
+        width: 92%;
+        padding: 25px 20px;
+        margin: 8% auto;
+    }
+    
+    .modal-text {
+        font-size: 17px;
+    }
+    
+    .modal-image {
+        max-height: 300px;
+    }
+    
+    .modal-image img {
+        max-height: 300px;
+    }
+    
+    .close {
+        font-size: 30px;
+    }
+    
+    .special-modal-content {
+        width: 95%;
+        padding: 30px 20px;
+        margin: 5% auto;
+        max-height: 88vh;
+    }
+    
+    .love-text {
+        font-size: 19px;
+    }
+    
+    .love-text:last-child {
+        font-size: 23px;
+    }
+    
+    .text-container {
+        min-height: 250px;
+        gap: 15px;
+    }
+    
+    #finalImage {
+        max-height: 350px;
+    }
+    
+    .proposal-heart {
+        width: 110px;
+        height: 110px;
+        margin: 40px auto;
+    }
+    
+    .proposal-text {
+        font-size: 30px;
+        padding: 25px 20px;
+        margin: 30px 0;
+    }
+    
+    .key-message {
+        font-size: 19px;
+        padding: 18px 15px;
+    }
+    
+    .key {
+        font-size: 65px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95vw;
+        height: 95vw;
+        max-width: 380px;
+        max-height: 380px;
+    }
+    
+    .small-heart {
+        width: 42px;
+        height: 42px;
+        transform: translate(-50%, -50%) rotate(calc(var(--angle))) translateY(-45vw) rotate(calc(-1 * var(--angle)));
+    }
+    
+    .big-heart {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .lock-icon {
+        font-size: 38px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 20px 15px;
+        margin: 10% auto;
+    }
+    
+    .modal-text {
+        font-size: 15px;
+    }
+    
+    .modal-image {
+        max-height: 250px;
+    }
+    
+    .modal-image img {
+        max-height: 250px;
+    }
+    
+    .close {
+        font-size: 26px;
+    }
+    
+    .special-modal-content {
+        width: 96%;
+        padding: 25px 15px;
+        margin: 3% auto;
+    }
+    
+    .love-text {
+        font-size: 17px;
+        padding: 8px;
+    }
+    
+    .love-text:last-child {
+        font-size: 21px;
+    }
+    
+    .text-container {
+        min-height: 200px;
+        gap: 12px;
+    }
+    
+    #finalImage {
+        max-height: 280px;
+    }
+    
+    .proposal-text {
+        font-size: 24px;
+        padding: 20px 15px;
+        margin: 25px 0;
+    }
+    
+    .proposal-heart {
+        width: 90px;
+        height: 90px;
+        margin: 35px auto;
+    }
+    
+    .key-message {
+        font-size: 17px;
+        padding: 15px 12px;
+    }
+    
+    .key {
+        font-size: 55px;
+    }
+}
+.special-modal-content {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+    margin: 3% auto;
+    padding: 60px 40px;
+    border: 2px solid #ff0000;
+    width: 85%;
+    max-width: 700px;
+    max-height: 85vh;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+    animation: slideDown 0.5s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.special-modal-content::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.text-container {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.love-text {
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.6;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    padding: 10px;
+    min-height: 40px;
+    white-space: pre-wrap;
+}
+
+.word {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.word.visible {
+    opacity: 1;
+}
+
+.love-text:last-child {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    margin-top: 20px;
+}
+
+.final-image-container {
+    width: 100%;
+    max-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#finalImage {
+    max-width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 15px;
+    border: 3px solid #ff0000;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+    display: none;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1.5s ease;
+}
+
+#finalImage.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#finalImage[src*="data:image"] {
+    border: 2px dashed #666;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .special-modal-content {
+        width: 95%;
+        padding: 30px 20px;
+    }
+    
+    .love-text {
+        font-size: 18px;
+    }
+    
+    .love-text:last-child {
+        font-size: 22px;
+    }
+    
+    .text-container {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .proposal-heart {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .proposal-text {
+        font-size: 28px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .key-message {
+        font-size: 18px;
+        padding: 15px;
+    }
+    
+    .key {
+        font-size: 60px;
+    }
+}
+
+.proposal-heart {
+    width: 150px;
+    height: 150px;
+    margin: 50px auto;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1.5s ease;
+}
+
+.proposal-heart.visible {
+    opacity: 1;
+    transform: scale(1);
+    animation: heartBeat 1.5s infinite;
+}
+
+.proposal-heart svg {
+    width: 100%;
+    height: 100%;
+    fill: #ff0000;
+    filter: drop-shadow(0 0 30px rgba(255, 0, 0, 1));
+}
+
+.proposal-heart:hover svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 40px rgba(255, 0, 0, 1));
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+/* Текст предложения */
+.proposal-text {
+    color: #ff0000;
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 0 30px rgba(255, 0, 0, 1);
+    padding: 40px;
+    margin: 40px 0;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease;
+    animation: textGlow 2s infinite;
+    line-height: 1.4;
+}
+
+.proposal-text.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes textGlow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    }
+    50% {
+        text-shadow: 0 0 40px rgba(255, 0, 0, 1), 0 0 60px rgba(255, 0, 0, 0.8);
+    }
+}
+
+@media (max-width: 768px) {
+    .proposal-heart {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .proposal-text {
+        font-size: 28px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .key-message {
+        font-size: 18px;
+        padding: 15px;
+    }
+    
+    .key {
+        font-size: 60px;
+    }
+}
+
+.key-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.key-container.visible {
+    opacity: 1;
+}
+
+.key-message {
+    color: #fff;
+    font-size: 24px;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    border: 2px solid #ff0000;
+    animation: messageGlow 2s infinite;
+    transition: all 0.5s ease;
+}
+
+@keyframes messageGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+}
+
+.key {
+    font-size: 80px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+    animation: keyFloat 2s ease-in-out infinite;
+    user-select: none;
+    transition: transform 0.3s ease;
+}
+
+.key:hover {
+    transform: scale(1.2);
+}
+
+.key:active {
+    transform: scale(0.9);
+}
+
+@keyframes keyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+.big-heart.unlocked {
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@media (max-width: 768px) {
+    .key-message {
+        font-size: 18px;
+        padding: 15px;
+    }
+    
+    .key {
+        font-size: 60px;
+    }
+}
